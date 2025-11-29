@@ -1,0 +1,13 @@
+data:
+  file_path: "data/data.csv"
+  test_size: 0.2
+  random_state: 42
+  window_size: 5
+  scaler: "standard"
+
+model:
+  type: "ensemble"         # use 'ensemble' to avoid heavy TF LSTM if you want faster run
+  epochs: 20
+  batch_size: 32
+  sequence_length: 10
+  saved_model_basepath: "models/saved_models/workload_predictor"

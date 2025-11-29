@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CloudBalancer — Dynamic Load Balancer</title>
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">☁️</div>
+        <div class="brand-text">
+          <h1>CloudBalancer</h1>
+          <p class="muted">Dynamic Load Balancing — ML powered</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="runSimulation" class="btn btn-primary"><i class="fas fa-play"></i> Run Simulation</button>
+        <button id="predictNow" class="btn btn-ghost"><i class="fas fa-bolt"></i> Predict</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-title">Active VMs</div>
+        <div class="stat-value" id="totalVms">0</div>
+        <div class="stat-sub">Total capacity <span id="totalCapacity">0</span></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-title">Avg Utilization</div>
+        <div class="stat-value" id="avgUtilization">0%</div>
+        <div class="stat-sub">Last updated: <span id="lastUpdated">—</span></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-title">Total Workload</div>
+        <div class="stat-value" id="totalRequests">0</div>
+        <div class="stat-sub">Requests in system</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-title">Predicted Load</div>
+        <div class="stat-value" id="predictedLoad">0</div>
+        <div class="stat-sub">Last prediction</div>
+      </div>
+    </section>
+
+    <section class="vm-chart-grid">
+      <div class="card vm-panel">
+        <h2>Virtual Machines</h2>
+        <div id="vmContainer" class="vm-container">
+          <!-- VM cards populated by JS -->
+        </div>
+      </div>
+
+      <div class="card charts-panel">
+        <h2>Resource Utilization</h2>
+        <div class="chart-wrap">
+          <canvas id="utilizationChart"></canvas>
+        </div>
+
+        <h2 style="margin-top:16px;">Workload Distribution</h2>
+        <div class="chart-wrap small">
+          <canvas id="workloadChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-panel card">
+      <h2>Controls</h2>
+      <div class="controls">
+        <label>Max VMs
+          <input id="maxVms" type="number" value="10" min="1" max="50">
+        </label>
+        <label>VM Capacity
+          <input id="vmCapacity" type="number" value="100" min="10" max="1000">
+        </label>
+        <label>Strategy
+          <select id="balanceStrategy">
+            <option value="least_loaded">Least Loaded</option>
+            <option value="round_robin">Round Robin</option>
+            <option value="random">Random</option>
+          </select>
+        </label>
+
+        <div class="control-actions">
+          <button id="doBalance" class="btn btn-secondary"><i class="fas fa-tasks"></i> Send Demo Requests</button>
+          <button id="refreshStatus" class="btn btn-ghost"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- small notification area -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
